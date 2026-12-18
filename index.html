@@ -5,42 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Rumbles Blues Trio</title>
 <meta name="description" content="The Rumbles Blues Trio: live blues covers. Music, shows and booking.">
+<meta property="og:title" content="The Rumbles Blues Trio">
+<meta property="og:description" content="Live blues covers. Music, shows and booking.">
+<meta property="og:image" content="https://therumblesbluestrio.com/logo.png">
+<link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --midnight:#0B1F3A; --sleeve:#1F5FA8; --bone:#EDE8DC; --brass:#D4A93C; --smoke:#9FB3CC;
-    --display:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;
+    --black:#000; --cream:#E6D8B4; --blue:#4C76A3; --sky:#8FB0D6;
+    --display:"Playfair Display",Georgia,serif;
     --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--midnight);color:var(--bone);font:1.125rem/1.6 var(--body)}
-  a{color:var(--brass);text-underline-offset:.2em}
-  a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  body{margin:0;background:var(--black);color:var(--cream);font:1.125rem/1.6 var(--body)}
+  a{color:var(--cream);text-underline-offset:.2em}
+  a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
   .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-  header{background:var(--sleeve);border-bottom:.75rem solid var(--brass)}
-  header .wrap{padding-top:clamp(3rem,10vw,7rem);padding-bottom:clamp(2.5rem,7vw,5rem)}
-  h1{margin:0;font:400 clamp(3.5rem,15vw,10rem)/.9 var(--display);letter-spacing:-.01em}
-  .trio{margin:1.25rem 0 0;font:400 clamp(1.75rem,5vw,3rem)/1 var(--display);color:var(--midnight)}
-  nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:2.5rem;font-weight:600}
-  nav a{color:var(--bone)}
-  section{border-top:1px solid #29456b;padding:3rem 0}
+  header{text-align:center;padding:clamp(1.5rem,5vw,3.5rem) 0 0}
+  h1{margin:0}
+  h1 img{display:block;margin:0 auto;width:min(34rem,90vw);height:auto}
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 2rem;margin:1.5rem 0 0;padding:1rem 0;border-top:2px solid var(--blue);border-bottom:2px solid var(--blue);font:700 1.25rem var(--display)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--sky)}
+  section{border-top:1px solid #1d2d40;padding:3rem 0}
   section:first-of-type{border-top:0}
   .row{display:grid;gap:1rem 3rem;grid-template-columns:1fr}
-  h2{margin:0;font:400 2rem/1.1 var(--display);color:var(--brass)}
+  h2{margin:0;font:700 2.25rem/1.1 var(--display);color:var(--cream)}
   p{margin:0 0 1rem;max-width:38rem}
-  .soft{color:var(--smoke)}
-  footer{padding:2.5rem 0 3rem;color:var(--smoke);font-size:.95rem;border-top:1px solid #29456b}
+  .soft{color:var(--sky)}
+  footer{padding:2.5rem 0 3rem;color:var(--sky);font-size:.95rem;border-top:2px solid var(--blue)}
   @media (min-width:48rem){.row{grid-template-columns:12rem 1fr}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>The Rumbles</h1>
-    <p class="trio">Blues Trio</p>
+    <h1><img src="logo.png" width="900" height="900" alt="The Rumbles Blues Trio"></h1>
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#music">Music</a>
