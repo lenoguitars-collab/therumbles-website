@@ -3,13 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title>
+<title>The Rumbles Blues Trio</title>
+<meta name="description" content="The Rumbles Blues Trio: live blues. Music, shows and booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
 <style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#111;color:#eee;font-family:system-ui,sans-serif;text-align:center}
+  :root{
+    --midnight:#0B1F3A; --sleeve:#1F5FA8; --bone:#EDE8DC; --brass:#D4A93C; --smoke:#9FB3CC;
+    --display:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--midnight);color:var(--bone);font:1.125rem/1.6 var(--body)}
+  a{color:var(--brass);text-underline-offset:.2em}
+  a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+  header{background:var(--sleeve);border-bottom:.75rem solid var(--brass)}
+  header .wrap{padding-top:clamp(3rem,10vw,7rem);padding-bottom:clamp(2.5rem,7vw,5rem)}
+  h1{margin:0;font:400 clamp(3.5rem,15vw,10rem)/.9 var(--display);letter-spacing:-.01em}
+  .trio{margin:1.25rem 0 0;font:400 clamp(1.75rem,5vw,3rem)/1 var(--display);color:var(--midnight)}
+  nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:2.5rem;font-weight:600}
+  nav a{color:var(--bone)}
+  section{border-top:1px solid #29456b;padding:3rem 0}
+  section:first-of-type{border-top:0}
+  .row{display:grid;gap:1rem 3rem;grid-template-columns:1fr}
+  h2{margin:0;font:400 2rem/1.1 var(--display);color:var(--brass)}
+  p{margin:0 0 1rem;max-width:38rem}
+  .soft{color:var(--smoke)}
+  footer{padding:2.5rem 0 3rem;color:var(--smoke);font-size:.95rem;border-top:1px solid #29456b}
+  @media (min-width:48rem){.row{grid-template-columns:12rem 1fr}}
 </style>
 </head>
 <body>
-<h1>Coming soon</h1>
+<header>
+  <div class="wrap">
+    <h1>The Rumbles</h1>
+    <p class="trio">Blues Trio</p>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#music">Music</a>
+      <a href="#shows">Shows</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about"><div class="row">
+    <h2>About</h2>
+    <div>
+      <p>The Rumbles Blues Trio is three musicians playing the blues live.</p>
+      <p class="soft">Band story and photos coming soon.</p>
+    </div>
+  </div></section>
+  <section id="music"><div class="row">
+    <h2>Music</h2>
+    <div><p class="soft">Listening links coming soon.</p></div>
+  </div></section>
+  <section id="shows"><div class="row">
+    <h2>Shows</h2>
+    <div><p class="soft">No shows listed yet. Check back soon.</p></div>
+  </div></section>
+  <section id="contact"><div class="row">
+    <h2>Contact</h2>
+    <div><p class="soft">Booking details coming soon.</p></div>
+  </div></section>
+</main>
+<footer><div class="wrap">&copy; <span id="y">2026</span> The Rumbles Blues Trio</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
