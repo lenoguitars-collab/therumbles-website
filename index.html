@@ -24,7 +24,10 @@
   a{color:var(--cream);text-underline-offset:.2em}
   a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
   .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-  header{text-align:center;padding:clamp(1.5rem,5vw,3.5rem) 0 0}
+  header{position:relative;text-align:center;padding:3.75rem 0 0}
+  .ig{position:absolute;top:1rem;right:1.25rem;display:flex;padding:.5rem;color:var(--cream);border-radius:50%}
+  .ig:hover{color:var(--sky)}
+  .ig svg{width:2rem;height:2rem;display:block}
   h1{margin:0}
   h1 img{display:block;margin:0 auto;width:min(34rem,90vw);height:auto}
   nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 2rem;margin:1.5rem 0 0;padding:1rem 0;border-top:2px solid var(--blue);border-bottom:2px solid var(--blue);font:700 1.25rem var(--display)}
@@ -42,6 +45,9 @@
 </head>
 <body>
 <header>
+  <a class="ig" href="https://www.instagram.com/therumblesbluestrio/" target="_blank" rel="noopener" aria-label="Instagram de The Rumbles Blues Trio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+  </a>
   <div class="wrap">
     <h1><img src="logo.png" width="900" height="900" alt="The Rumbles Blues Trio"></h1>
     <nav aria-label="Secciones">
