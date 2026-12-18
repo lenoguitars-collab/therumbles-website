@@ -50,6 +50,9 @@
   h2{margin:0;font:700 2.25rem/1.1 var(--display);color:var(--cream)}
   p{margin:0 0 1rem;max-width:38rem}
   .soft{color:var(--sky)}
+  .photos{display:grid;gap:1rem;margin-top:2.5rem}
+  .photos img{display:block;width:100%;height:auto}
+  .portraits{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
   form{max-width:38rem}
   label{display:block;margin:0 0 .35rem;font-weight:600}
   input[type=text],input[type=email],textarea{display:block;width:100%;margin:0 0 1.25rem;padding:.7rem .9rem;font:inherit;color:var(--cream);background:var(--black);border:2px solid var(--blue);border-radius:.4rem}
@@ -99,8 +102,17 @@
     <h2 data-i18n="about">Nosaltres</h2>
     <div>
       <p data-i18n="aboutP1">The Rumbles Blues Trio som tres músics que toquem versions de blues en directe.</p>
-      <p class="soft" data-i18n="aboutP2">La història del grup i les fotos, properament.</p>
+      <p class="soft" data-i18n="aboutP2">La història del grup, properament.</p>
     </div>
+  </div>
+  <div class="photos">
+    <img src="images/band-wall.jpg" width="1600" height="1152" alt="" data-i18n-alt="altBand1" loading="eager" decoding="async">
+    <div class="portraits">
+      <img src="images/guitar.jpg" width="539" height="800" alt="" data-i18n-alt="altGuitar" loading="lazy" decoding="async">
+      <img src="images/bass.jpg" width="605" height="800" alt="" data-i18n-alt="altBass" loading="lazy" decoding="async">
+      <img src="images/drums.jpg" width="539" height="800" alt="" data-i18n-alt="altDrums" loading="lazy" decoding="async">
+    </div>
+    <img src="images/band-door.jpg" width="1600" height="1091" alt="" data-i18n-alt="altBand2" loading="lazy" decoding="async">
   </div></section>
   <section id="music"><div class="row">
     <h2 data-i18n="music">Música</h2>
@@ -137,7 +149,7 @@
   var T={
     ca:{menu:"Menú",about:"Nosaltres",music:"Música",shows:"Concerts",contact:"Contacte",lang:"Idioma",
       aboutP1:"The Rumbles Blues Trio som tres músics que toquem versions de blues en directe.",
-      aboutP2:"La història del grup i les fotos, properament.",
+      aboutP2:"La història del grup, properament.",altBand1:"The Rumbles Blues Trio recolzats en una paret de maons, amb la guitarra, el baix i les baquetes",altBand2:"The Rumbles Blues Trio davant d'una porta metàl·lica, en blanc i negre",altGuitar:"El guitarrista tocant una guitarra elèctrica",altBass:"El baixista tocant el baix",altDrums:"El bateria tocant la bateria",
       musicP:"Enllaços per escoltar la nostra música, properament.",
       showsP:"Encara no hi ha concerts anunciats. Torna aviat.",
       contactP:"Vols contractar-nos o tens alguna pregunta? Escriu-nos.",fName:"Nom",fEmail:"Correu electrònic",fMsg:"Missatge",fSend:"Envia",fSending:"Enviant...",fOk:"Missatge enviat. Gràcies, et respondrem aviat.",fErr:"No s'ha pogut enviar el missatge. Torna-ho a provar.",
@@ -145,7 +157,7 @@
       desc:"The Rumbles Blues Trio: versions de blues en directe. Música, concerts i contractació."},
     es:{menu:"Menú",about:"Sobre nosotros",music:"Música",shows:"Conciertos",contact:"Contacto",lang:"Idioma",
       aboutP1:"The Rumbles Blues Trio son tres músicos que tocan versiones de blues en directo.",
-      aboutP2:"La historia del grupo y las fotos, próximamente.",
+      aboutP2:"La historia del grupo, próximamente.",altBand1:"The Rumbles Blues Trio apoyados en una pared de ladrillo, con la guitarra, el bajo y las baquetas",altBand2:"The Rumbles Blues Trio ante una puerta metálica, en blanco y negro",altGuitar:"El guitarrista tocando una guitarra eléctrica",altBass:"El bajista tocando el bajo",altDrums:"El batería tocando la batería",
       musicP:"Enlaces para escuchar nuestra música, próximamente.",
       showsP:"Todavía no hay conciertos anunciados. Vuelve pronto.",
       contactP:"¿Quieres contratarnos o tienes alguna pregunta? Escríbenos.",fName:"Nombre",fEmail:"Correo electrónico",fMsg:"Mensaje",fSend:"Enviar",fSending:"Enviando...",fOk:"Mensaje enviado. Gracias, te responderemos pronto.",fErr:"No se ha podido enviar el mensaje. Inténtalo de nuevo.",
@@ -153,7 +165,7 @@
       desc:"The Rumbles Blues Trio: versiones de blues en directo. Música, conciertos y contratación."},
     en:{menu:"Menu",about:"About",music:"Music",shows:"Shows",contact:"Contact",lang:"Language",
       aboutP1:"The Rumbles Blues Trio is three musicians playing blues covers live.",
-      aboutP2:"Band story and photos coming soon.",
+      aboutP2:"Band story coming soon.",altBand1:"The Rumbles Blues Trio leaning on a brick wall with guitar, bass and drumsticks",altBand2:"The Rumbles Blues Trio in front of a metal door, in black and white",altGuitar:"The guitarist playing an electric guitar",altBass:"The bassist playing bass",altDrums:"The drummer playing drums",
       musicP:"Listening links coming soon.",
       showsP:"No shows listed yet. Check back soon.",
       contactP:"Want to book us or have a question? Write to us.",fName:"Name",fEmail:"Email",fMsg:"Message",fSend:"Send",fSending:"Sending...",fOk:"Message sent. Thank you, we will reply soon.",fErr:"The message could not be sent. Please try again.",
@@ -166,6 +178,7 @@
     document.documentElement.lang=l;
     document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t[e.getAttribute("data-i18n")]});
     document.querySelectorAll("[data-i18n-aria]").forEach(function(e){e.setAttribute("aria-label",t[e.getAttribute("data-i18n-aria")])});
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(e){e.setAttribute("alt",t[e.getAttribute("data-i18n-alt")])});
     document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l))});
     document.querySelector("meta[name=description]").setAttribute("content",t.desc);
     document.querySelector("meta[property='og:description']").setAttribute("content",t.desc.split(": ")[1]);
