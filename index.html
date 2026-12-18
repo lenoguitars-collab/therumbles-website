@@ -50,6 +50,18 @@
   h2{margin:0;font:700 2.25rem/1.1 var(--display);color:var(--cream)}
   p{margin:0 0 1rem;max-width:38rem}
   .soft{color:var(--sky)}
+  form{max-width:38rem}
+  label{display:block;margin:0 0 .35rem;font-weight:600}
+  input[type=text],input[type=email],textarea{display:block;width:100%;margin:0 0 1.25rem;padding:.7rem .9rem;font:inherit;color:var(--cream);background:var(--black);border:2px solid var(--blue);border-radius:.4rem}
+  textarea{min-height:9rem;resize:vertical}
+  input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-color:var(--sky)}
+  .hp{display:none}
+  form button{font:700 1.1rem var(--display);padding:.7rem 1.8rem;color:var(--black);background:var(--cream);border:0;border-radius:2rem;cursor:pointer}
+  form button:hover{background:var(--sky)}
+  form button:disabled{opacity:.6;cursor:default}
+  .st{margin:1rem 0 0;min-height:1.6rem}
+  .st.ok{color:var(--cream)}
+  .st.err{color:#ffb4a8}
   footer{padding:2.5rem 0 3rem;color:var(--sky);font-size:.95rem;border-top:2px solid var(--blue)}
   @media (min-width:48rem){.row{grid-template-columns:12rem 1fr}}
 </style>
@@ -100,7 +112,23 @@
   </div></section>
   <section id="contact"><div class="row">
     <h2 data-i18n="contact">Contacte</h2>
-    <div><p class="soft" data-i18n="contactP">Dades de contacte per contractar-nos, properament.</p></div>
+    <div>
+      <p data-i18n="contactP">Vols contractar-nos o tens alguna pregunta? Escriu-nos.</p>
+      <form id="cf" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4a4a9fcd-2275-4b7b-8656-4886db1a59cc">
+        <input type="hidden" name="subject" value="Nou missatge des de la web de The Rumbles Blues Trio">
+        <input type="hidden" name="from_name" value="Web The Rumbles Blues Trio">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <label for="cf-name" data-i18n="fName">Nom</label>
+        <input type="text" id="cf-name" name="name" autocomplete="name" required>
+        <label for="cf-email" data-i18n="fEmail">Correu electrònic</label>
+        <input type="email" id="cf-email" name="email" autocomplete="email" required>
+        <label for="cf-msg" data-i18n="fMsg">Missatge</label>
+        <textarea id="cf-msg" name="message" required></textarea>
+        <button type="submit" id="cf-btn" data-i18n="fSend">Envia</button>
+        <p class="st" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div></section>
 </main>
 <footer><div class="wrap">&copy; <span id="y">2026</span> The Rumbles Blues Trio</div></footer>
@@ -112,7 +140,7 @@
       aboutP2:"La història del grup i les fotos, properament.",
       musicP:"Enllaços per escoltar la nostra música, properament.",
       showsP:"Encara no hi ha concerts anunciats. Torna aviat.",
-      contactP:"Dades de contacte per contractar-nos, properament.",
+      contactP:"Vols contractar-nos o tens alguna pregunta? Escriu-nos.",fName:"Nom",fEmail:"Correu electrònic",fMsg:"Missatge",fSend:"Envia",fSending:"Enviant...",fOk:"Missatge enviat. Gràcies, et respondrem aviat.",fErr:"No s'ha pogut enviar el missatge. Torna-ho a provar.",
       ig:"Instagram de The Rumbles Blues Trio",
       desc:"The Rumbles Blues Trio: versions de blues en directe. Música, concerts i contractació."},
     es:{menu:"Menú",about:"Sobre nosotros",music:"Música",shows:"Conciertos",contact:"Contacto",lang:"Idioma",
@@ -120,7 +148,7 @@
       aboutP2:"La historia del grupo y las fotos, próximamente.",
       musicP:"Enlaces para escuchar nuestra música, próximamente.",
       showsP:"Todavía no hay conciertos anunciados. Vuelve pronto.",
-      contactP:"Datos de contacto para contratarnos, próximamente.",
+      contactP:"¿Quieres contratarnos o tienes alguna pregunta? Escríbenos.",fName:"Nombre",fEmail:"Correo electrónico",fMsg:"Mensaje",fSend:"Enviar",fSending:"Enviando...",fOk:"Mensaje enviado. Gracias, te responderemos pronto.",fErr:"No se ha podido enviar el mensaje. Inténtalo de nuevo.",
       ig:"Instagram de The Rumbles Blues Trio",
       desc:"The Rumbles Blues Trio: versiones de blues en directo. Música, conciertos y contratación."},
     en:{menu:"Menu",about:"About",music:"Music",shows:"Shows",contact:"Contact",lang:"Language",
@@ -128,7 +156,7 @@
       aboutP2:"Band story and photos coming soon.",
       musicP:"Listening links coming soon.",
       showsP:"No shows listed yet. Check back soon.",
-      contactP:"Booking details coming soon.",
+      contactP:"Want to book us or have a question? Write to us.",fName:"Name",fEmail:"Email",fMsg:"Message",fSend:"Send",fSending:"Sending...",fOk:"Message sent. Thank you, we will reply soon.",fErr:"The message could not be sent. Please try again.",
       ig:"The Rumbles Blues Trio on Instagram",
       desc:"The Rumbles Blues Trio: live blues covers. Music, shows and booking."}
   };
@@ -152,6 +180,18 @@
   panel.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true);toggle(false);burger.focus()})});
   document.addEventListener("click",function(){toggle(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){toggle(false);burger.focus()}});
+  var form=document.getElementById("cf"), btn=document.getElementById("cf-btn"), st=document.getElementById("cf-status");
+  function msg(k,err){st.setAttribute("data-i18n",k);st.textContent=T[document.documentElement.lang][k];st.className="st "+(err?"err":"ok")}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    btn.disabled=true; btn.textContent=T[document.documentElement.lang].fSending;
+    st.removeAttribute("data-i18n"); st.textContent=""; st.className="st";
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:new FormData(form)})
+      .then(function(r){return r.json()})
+      .then(function(d){if(d.success){form.reset();msg("fOk",false)}else{msg("fErr",true)}})
+      .catch(function(){msg("fErr",true)})
+      .then(function(){btn.disabled=false;btn.textContent=T[document.documentElement.lang].fSend});
+  });
   var saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
   if(saved&&saved!=="ca") setLang(saved,false);
   document.getElementById("y").textContent=new Date().getFullYear();
