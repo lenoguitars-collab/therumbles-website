@@ -22,17 +22,28 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--black);color:var(--cream);font:1.125rem/1.6 var(--body)}
   a{color:var(--cream);text-underline-offset:.2em}
-  a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
   .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-  header{position:relative;text-align:center;padding:4.5rem 0 0}
-  .ig{position:absolute;top:1rem;right:1.25rem;display:flex;padding:.5rem;border-radius:50%}
-  .ig svg{width:2.5rem;height:2.5rem;display:block;transition:transform .15s}
-  .ig:hover svg{transform:scale(1.1)}
+  header{position:relative;text-align:center;padding:4.5rem 0 1.5rem;border-bottom:2px solid var(--blue)}
   h1{margin:0}
   h1 img{display:block;margin:0 auto;width:min(34rem,90vw);height:auto}
-  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 2rem;margin:1.5rem 0 0;padding:1rem 0;border-top:2px solid var(--blue);border-bottom:2px solid var(--blue);font:700 1.25rem var(--display)}
-  nav a{text-decoration:none}
-  nav a:hover{color:var(--sky)}
+  .ig,.burger{position:absolute;top:1rem;display:flex;padding:.5rem;border-radius:50%;background:none;border:0;cursor:pointer}
+  .ig{right:1.25rem}
+  .burger{left:1.25rem;color:var(--cream)}
+  .ig svg,.burger svg{width:2.5rem;height:2.5rem;display:block}
+  .ig svg{transition:transform .15s}
+  .ig:hover svg{transform:scale(1.1)}
+  .burger:hover{color:var(--sky)}
+  .panel{position:absolute;z-index:10;top:4.75rem;left:1.25rem;width:min(18rem,calc(100vw - 2.5rem));text-align:left;background:var(--black);border:2px solid var(--blue);padding:.75rem 1.25rem 1.25rem}
+  .panel[hidden]{display:none}
+  .panel a{display:block;padding:.55rem 0;font:700 1.35rem var(--display);text-decoration:none}
+  .panel a:hover{color:var(--sky)}
+  .lang{margin-top:.75rem;padding-top:1rem;border-top:1px solid var(--blue)}
+  .lang p{margin:0 0 .6rem;font:700 1.35rem var(--display)}
+  .lang div{display:flex;flex-wrap:wrap;gap:.5rem}
+  .lang button{font:600 1rem var(--body);padding:.4rem .8rem;color:var(--cream);background:none;border:1px solid var(--blue);border-radius:2rem;cursor:pointer}
+  .lang button:hover{border-color:var(--sky)}
+  .lang button[aria-pressed="true"]{background:var(--cream);color:var(--black);border-color:var(--cream)}
   section{border-top:1px solid #1d2d40;padding:3rem 0}
   section:first-of-type{border-top:0}
   .row{display:grid;gap:1rem 3rem;grid-template-columns:1fr}
@@ -45,41 +56,106 @@
 </head>
 <body>
 <header>
-  <a class="ig" href="https://www.instagram.com/therumblesbluestrio/" target="_blank" rel="noopener" aria-label="Instagram de The Rumbles Blues Trio">
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" data-i18n-aria="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="panel" id="panel" hidden>
+    <nav data-i18n-aria="menu">
+      <a href="#about" data-i18n="about">Nosaltres</a>
+      <a href="#music" data-i18n="music">Música</a>
+      <a href="#shows" data-i18n="shows">Concerts</a>
+      <a href="#contact" data-i18n="contact">Contacte</a>
+    </nav>
+    <div class="lang">
+      <p data-i18n="lang">Idioma</p>
+      <div>
+        <button type="button" data-lang="ca" aria-pressed="true">Català</button>
+        <button type="button" data-lang="es" aria-pressed="false">Castellano</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </div>
+  <a class="ig" href="https://www.instagram.com/therumblesbluestrio/" target="_blank" rel="noopener" data-i18n-aria="ig" aria-label="Instagram de The Rumbles Blues Trio">
     <svg viewBox="0 0 24 24" fill="none" stroke="url(#ig-grad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="ig-grad" gradientUnits="userSpaceOnUse" x1="3" y1="21" x2="21" y2="3"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="url(#ig-grad)" stroke="none"/></svg>
   </a>
   <div class="wrap">
     <h1><img src="logo.png" width="900" height="900" alt="The Rumbles Blues Trio"></h1>
-    <nav aria-label="Seccions">
-      <a href="#about">Nosaltres</a>
-      <a href="#music">Música</a>
-      <a href="#shows">Concerts</a>
-      <a href="#contact">Contacte</a>
-    </nav>
   </div>
 </header>
 <main class="wrap">
   <section id="about"><div class="row">
-    <h2>Nosaltres</h2>
+    <h2 data-i18n="about">Nosaltres</h2>
     <div>
-      <p>The Rumbles Blues Trio som tres músics que toquem versions de blues en directe.</p>
-      <p class="soft">La història del grup i les fotos, properament.</p>
+      <p data-i18n="aboutP1">The Rumbles Blues Trio som tres músics que toquem versions de blues en directe.</p>
+      <p class="soft" data-i18n="aboutP2">La història del grup i les fotos, properament.</p>
     </div>
   </div></section>
   <section id="music"><div class="row">
-    <h2>Música</h2>
-    <div><p class="soft">Enllaços per escoltar la nostra música, properament.</p></div>
+    <h2 data-i18n="music">Música</h2>
+    <div><p class="soft" data-i18n="musicP">Enllaços per escoltar la nostra música, properament.</p></div>
   </div></section>
   <section id="shows"><div class="row">
-    <h2>Concerts</h2>
-    <div><p class="soft">Encara no hi ha concerts anunciats. Torna aviat.</p></div>
+    <h2 data-i18n="shows">Concerts</h2>
+    <div><p class="soft" data-i18n="showsP">Encara no hi ha concerts anunciats. Torna aviat.</p></div>
   </div></section>
   <section id="contact"><div class="row">
-    <h2>Contacte</h2>
-    <div><p class="soft">Dades de contacte per contractar-nos, properament.</p></div>
+    <h2 data-i18n="contact">Contacte</h2>
+    <div><p class="soft" data-i18n="contactP">Dades de contacte per contractar-nos, properament.</p></div>
   </div></section>
 </main>
 <footer><div class="wrap">&copy; <span id="y">2026</span> The Rumbles Blues Trio</div></footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+(function(){
+  var T={
+    ca:{menu:"Menú",about:"Nosaltres",music:"Música",shows:"Concerts",contact:"Contacte",lang:"Idioma",
+      aboutP1:"The Rumbles Blues Trio som tres músics que toquem versions de blues en directe.",
+      aboutP2:"La història del grup i les fotos, properament.",
+      musicP:"Enllaços per escoltar la nostra música, properament.",
+      showsP:"Encara no hi ha concerts anunciats. Torna aviat.",
+      contactP:"Dades de contacte per contractar-nos, properament.",
+      ig:"Instagram de The Rumbles Blues Trio",
+      desc:"The Rumbles Blues Trio: versions de blues en directe. Música, concerts i contractació."},
+    es:{menu:"Menú",about:"Sobre nosotros",music:"Música",shows:"Conciertos",contact:"Contacto",lang:"Idioma",
+      aboutP1:"The Rumbles Blues Trio son tres músicos que tocan versiones de blues en directo.",
+      aboutP2:"La historia del grupo y las fotos, próximamente.",
+      musicP:"Enlaces para escuchar nuestra música, próximamente.",
+      showsP:"Todavía no hay conciertos anunciados. Vuelve pronto.",
+      contactP:"Datos de contacto para contratarnos, próximamente.",
+      ig:"Instagram de The Rumbles Blues Trio",
+      desc:"The Rumbles Blues Trio: versiones de blues en directo. Música, conciertos y contratación."},
+    en:{menu:"Menu",about:"About",music:"Music",shows:"Shows",contact:"Contact",lang:"Language",
+      aboutP1:"The Rumbles Blues Trio is three musicians playing blues covers live.",
+      aboutP2:"Band story and photos coming soon.",
+      musicP:"Listening links coming soon.",
+      showsP:"No shows listed yet. Check back soon.",
+      contactP:"Booking details coming soon.",
+      ig:"The Rumbles Blues Trio on Instagram",
+      desc:"The Rumbles Blues Trio: live blues covers. Music, shows and booking."}
+  };
+  var burger=document.getElementById("burger"), panel=document.getElementById("panel");
+  function setLang(l,save){
+    var t=T[l]; if(!t) return;
+    document.documentElement.lang=l;
+    document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t[e.getAttribute("data-i18n")]});
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(e){e.setAttribute("aria-label",t[e.getAttribute("data-i18n-aria")])});
+    document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l))});
+    document.querySelector("meta[name=description]").setAttribute("content",t.desc);
+    document.querySelector("meta[property='og:description']").setAttribute("content",t.desc.split(": ")[1]);
+    if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+  }
+  function toggle(open){
+    panel.hidden=!open; burger.setAttribute("aria-expanded",String(open));
+  }
+  burger.addEventListener("click",function(e){e.stopPropagation();toggle(panel.hidden)});
+  panel.addEventListener("click",function(e){e.stopPropagation()});
+  panel.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){toggle(false)})});
+  panel.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true);toggle(false);burger.focus()})});
+  document.addEventListener("click",function(){toggle(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){toggle(false);burger.focus()}});
+  var saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+  if(saved&&saved!=="ca") setLang(saved,false);
+  document.getElementById("y").textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
