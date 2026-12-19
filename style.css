@@ -69,3 +69,6 @@
   .shows p{margin:.15rem 0 0}
   .shows .when{margin:0;font:700 1.5rem/1.2 var(--display)}
   .panel a.sub{margin:-.2rem 0 .2rem .3rem;padding:.3rem 0 .3rem 1rem;border-left:2px solid var(--blue);font-size:1.1rem}
+  .yt{position:absolute;top:1rem;right:4.75rem;display:flex;padding:.5rem;border-radius:50%}
+  .yt svg{width:2.5rem;height:2.5rem;display:block;transition:transform .15s}
+  .yt:hover svg{transform:scale(1.1)}
