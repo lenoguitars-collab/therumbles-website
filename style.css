@@ -58,3 +58,9 @@
   .back{margin:0 0 1.5rem}
   .gallery h2{margin:0 0 1.5rem}
   .panel a[aria-current]{color:var(--sky)}
+  .members h3{margin:3rem 0 1.5rem;font:700 1.75rem/1.1 var(--display);color:var(--cream)}
+  .member{display:grid;gap:1.5rem 2rem;grid-template-columns:1fr;margin-bottom:3rem}
+  .member img{display:block;width:100%;max-width:16rem;height:auto}
+  .member h4{margin:0;font:700 1.6rem/1.2 var(--display)}
+  .role{margin:0 0 1rem;color:var(--sky)}
+  @media (min-width:48rem){.member{grid-template-columns:16rem 1fr;align-items:start}}
