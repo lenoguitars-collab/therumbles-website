@@ -15,15 +15,7 @@
       showsP:"Todavía no hay conciertos anunciados. Vuelve pronto.",
       contactP:"¿Quieres contratarnos o tienes alguna pregunta? Escríbenos.",fName:"Nombre",fEmail:"Correo electrónico",fMsg:"Mensaje",fSend:"Enviar",fSending:"Enviando...",fOk:"Mensaje enviado. Gracias, te responderemos pronto.",fErr:"No se ha podido enviar el mensaje. Inténtalo de nuevo.",
       ig:"Instagram de The Rumbles Blues Trio",
-      desc:"The Rumbles Blues Trio: versiones de blues en directo. Música, conciertos y contratación."},
-    en:{menu:"Menu",photos:"Photos",morePhotos:"See more photos",back:"Back to About",about:"About",music:"Music",shows:"Shows",contact:"Contact",lang:"Language",
-      aboutP1:"The Rumbles Blues Trio is three musicians playing blues covers live.",
-      aboutP2:"Band story coming soon.",altBand1:"The Rumbles Blues Trio leaning on a brick wall with guitar, bass and drumsticks",altBand2:"The Rumbles Blues Trio in front of a metal door, in black and white",altGuitar:"The guitarist playing an electric guitar",altBass:"The bassist playing bass",altDrums:"The drummer playing drums",
-      musicP:"Listening links coming soon.",
-      showsP:"No shows listed yet. Check back soon.",
-      contactP:"Want to book us or have a question? Write to us.",fName:"Name",fEmail:"Email",fMsg:"Message",fSend:"Send",fSending:"Sending...",fOk:"Message sent. Thank you, we will reply soon.",fErr:"The message could not be sent. Please try again.",
-      ig:"The Rumbles Blues Trio on Instagram",
-      desc:"The Rumbles Blues Trio: live blues covers. Music, shows and booking."}
+      desc:"The Rumbles Blues Trio: versiones de blues en directo. Música, conciertos y contratación."}
   };
   var burger=document.getElementById("burger"), panel=document.getElementById("panel");
   function setLang(l,save){
