@@ -68,3 +68,4 @@
   .shows li{padding-left:1rem;border-left:3px solid var(--blue)}
   .shows p{margin:.15rem 0 0}
   .shows .when{margin:0;font:700 1.5rem/1.2 var(--display)}
+  .panel a.sub{margin:-.2rem 0 .2rem .3rem;padding:.3rem 0 .3rem 1rem;border-left:2px solid var(--blue);font-size:1.1rem}
