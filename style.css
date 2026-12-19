@@ -64,3 +64,7 @@
   .member h4{margin:0;font:700 1.6rem/1.2 var(--display)}
   .role{margin:0 0 1rem;color:var(--sky)}
   @media (min-width:48rem){.member{grid-template-columns:16rem 1fr;align-items:start}}
+  .shows{margin:0;padding:0;list-style:none}
+  .shows li{padding-left:1rem;border-left:3px solid var(--blue)}
+  .shows p{margin:.15rem 0 0}
+  .shows .when{margin:0;font:700 1.5rem/1.2 var(--display)}
